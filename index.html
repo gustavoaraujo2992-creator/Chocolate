@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#3E1F14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>ChocoNota — Controle de Trufas & Cones</title>
+  <title>ChocoNota — Controle de Vendas & Devedores</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,7 +20,7 @@
       <div class="login-brand">
         <div class="login-logo" aria-hidden="true">🍫</div>
         <h1>ChocoNota</h1>
-        <p>Acesso restrito ao organizador de vendas</p>
+        <p>Controle de Vendas, Lanches &amp; Devedores</p>
       </div>
 
       <form id="loginForm" autocomplete="on">
@@ -78,7 +78,7 @@
           <div class="brand-icon" aria-hidden="true">🍫</div>
           <div>
             <h1>ChocoNota</h1>
-            <p class="subtitle">Controle de Trufas &amp; Cones</p>
+            <p class="subtitle">Doces, Lanches &amp; Controle de Fiado</p>
           </div>
         </div>
         <div class="header-actions">
@@ -98,12 +98,12 @@
       <!-- Resumo Rápido no Topo -->
       <div class="summary-cards">
         <div class="summary-card pending-card">
-          <span class="summary-label">A Receber (Pendente)</span>
+          <span class="summary-label">Falta Receber</span>
           <strong class="summary-value" id="totalPendingValue">R$ 0,00</strong>
           <span class="summary-sub" id="totalPendingCount">0 pessoas devendo</span>
         </div>
         <div class="summary-card paid-card">
-          <span class="summary-label">Já Recebido (Pago)</span>
+          <span class="summary-label">Já Recebido</span>
           <strong class="summary-value" id="totalPaidValue">R$ 0,00</strong>
           <span class="summary-sub" id="totalItemsSold">0 itens vendidos</span>
         </div>
@@ -118,7 +118,7 @@
       </button>
       <button type="button" class="tab-btn" data-tab="tab-pessoas" role="tab" aria-selected="false">
         <span class="tab-icon">👥</span>
-        <span>Por Pessoa</span>
+        <span>Devedores</span>
         <span class="tab-badge" id="badgePessoas">0</span>
       </button>
       <button type="button" class="tab-btn" data-tab="tab-historico" role="tab" aria-selected="false">
@@ -133,7 +133,7 @@
       <section id="tab-novo" class="tab-panel active">
         <form id="saleForm" class="card form-card" autocomplete="off">
           <div class="card-header-row">
-            <h2>Nova Anotação</h2>
+            <h2>Nova Venda</h2>
             <span class="live-clock" id="liveClock">--/--/---- • --:--</span>
           </div>
 
@@ -154,75 +154,63 @@
             <div id="QuickCustomersBar" class="quick-chips"></div>
           </div>
 
-          <!-- Seleção de Produtos com Botões + e - -->
+          <!-- Seleção de Produtos com Preço Flexível / Promoção -->
           <div class="form-group">
             <div class="label-row">
-              <label>Quantidades *</label>
+              <label>Produtos &amp; Quantidades *</label>
               <button type="button" id="btnEditPricesInline" class="link-btn">
-                Alterar preço base
+                ⚙️ Preços padrão
               </button>
             </div>
+            <p class="field-hint">Toque em <strong>+</strong> para adicionar. Se estiver em promoção, você pode mudar o preço unitário direto no item selecionado!</p>
 
-            <div class="product-Grid">
-              <!-- Card Trufa -->
-              <div class="product-counter-card" id="cardTrufa">
-                <div class="product-info">
-                  <span class="product-emoji">🍬</span>
-                  <div>
-                    <strong>Trufa</strong>
-                    <span class="product-price" id="displayPriceTrufa">R$ 5,00 un.</span>
-                  </div>
-                </div>
-                <div class="stepper">
-                  <button type="button" class="stepper-btn minus" data-product="trufa" aria-label="Diminuir Trufa">−</button>
-                  <input type="number" id="qtyTrufa" value="0" min="0" max="999" readonly class="stepper-input" />
-                  <button type="button" class="stepper-btn plus" data-product="trufa" aria-label="Aumentar Trufa">+</button>
-                </div>
+            <div class="product-Grid" id="catalogGrid">
+              <!-- Renderizado dinamicamente via JS (Trufa, Cone, Salada de Fruta, Sanduíche Natural, Suco) -->
+            </div>
+
+            <!-- Campo Aberto para Outro Produto Diferente -->
+            <div class="custom-product-box" id="customProductBox">
+              <div class="custom-product-header">
+                <span>✨ <strong>Vendeu algo diferente?</strong> (Campo aberto)</span>
+                <button type="button" id="btnAddCustomRow" class="btn-add-custom">
+                  + Adicionar outro item
+                </button>
               </div>
-
-              <!-- Card Cone -->
-              <div class="product-counter-card" id="cardCone">
-                <div class="product-info">
-                  <span class="product-emoji">🍦</span>
-                  <div>
-                    <strong>Cone Recheado</strong>
-                    <span class="product-price" id="displayPriceCone">R$ 8,00 un.</span>
-                  </div>
-                </div>
-                <div class="stepper">
-                  <button type="button" class="stepper-btn minus" data-product="cone" aria-label="Diminuir Cone">−</button>
-                  <input type="number" id="qtyCone" value="0" min="0" max="999" readonly class="stepper-input" />
-                  <button type="button" class="stepper-btn plus" data-product="cone" aria-label="Aumentar Cone">+</button>
-                </div>
+              <div id="customItemsContainer" class="custom-items-list">
+                <!-- Linhas de itens livres adicionadas pelo usuário -->
               </div>
             </div>
           </div>
 
           <!-- Sabor ou Observação Opcional -->
           <div class="form-group">
-            <label for="flavorNotes">Sabor ou Observação <span class="optional-tag">(opcional)</span></label>
+            <label for="flavorNotes">Sabor, Detalhe ou Observação <span class="optional-tag">(opcional)</span></label>
             <input
               type="text"
               id="flavorNotes"
               name="flavorNotes"
-              placeholder="Ex: Ninho com Nutella, Maracujá, paga dia 10..."
+              placeholder="Ex: Ninho c/ Nutella, Frango, Suco de Laranja, Promoção..."
               class="input-field"
             />
             <div class="flavor-chips" id="flavorChips">
               <button type="button" class="chip" data-flavor="Ninho c/ Nutella">Ninho c/ Nutella</button>
               <button type="button" class="chip" data-flavor="Brigadeiro">Brigadeiro</button>
               <button type="button" class="chip" data-flavor="Maracujá">Maracujá</button>
-              <button type="button" class="chip" data-flavor="Beijinho">Beijinho</button>
-              <button type="button" class="chip" data-flavor="Óreo">Óreo</button>
-              <button type="button" class="chip" data-flavor="Morango">Morango</button>
+              <button type="button" class="chip" data-flavor="Frango">Frango</button>
+              <button type="button" class="chip" data-flavor="Atum">Atum</button>
+              <button type="button" class="chip" data-flavor="Laranja">Laranja</button>
+              <button type="button" class="chip" data-flavor="Promoção">🏷️ Promoção</button>
             </div>
           </div>
 
-          <!-- Valor Total (Calculado automaticamente mas editável se quiser dar desconto) -->
+          <!-- Valor Total (Calculado automaticamente mas editável para promoções/descontos) -->
           <div class="total-bar">
             <div class="total-bar-left">
-              <span class="total-label">Valor Total</span>
+              <span class="total-label">Valor Total da Venda</span>
               <span class="total-items-hint" id="totalItemsHint">Selecione os itens acima</span>
+              <button type="button" id="btnResetCalculatedTotal" class="reset-total-btn hidden">
+                ↺ Voltar ao valor calculado
+              </button>
             </div>
             <div class="total-input-wrap">
               <span class="currency-prefix">R$</span>
@@ -238,16 +226,41 @@
             </div>
           </div>
 
-          <!-- Status Inicial (Fiado / Pendente por padrão, mas permite já lançar como Pago) -->
-          <div class="status-selector">
-            <label class="status-option pending-opt">
-              <input type="radio" name="saleStatus" value="PENDENTE" checked />
-              <span>⏳ Vai pagar depois (Devedor)</span>
-            </label>
-            <label class="status-option paid-opt">
-              <input type="radio" name="saleStatus" value="PAGO" />
-              <span>✅ Já pagou agora</span>
-            </label>
+          <!-- Status Inicial: Pendente, Pagou Parte ou Pago Total -->
+          <div class="form-group">
+            <label>Como a pessoa vai pagar?</label>
+            <div class="status-selector status-selector-3">
+              <label class="status-option pending-opt">
+                <input type="radio" name="saleStatus" value="PENDENTE" checked />
+                <span>⏳ Vai pagar depois</span>
+              </label>
+              <label class="status-option partial-opt">
+                <input type="radio" name="saleStatus" value="PARCIAL" />
+                <span>💵 Pagou uma parte</span>
+              </label>
+              <label class="status-option paid-opt">
+                <input type="radio" name="saleStatus" value="PAGO" />
+                <span>✅ Já pagou tudo</span>
+              </label>
+            </div>
+
+            <!-- Caixa de Entrada Parcial na Hora da Venda -->
+            <div id="initialPartialBox" class="partial-entry-box hidden">
+              <div class="partial-entry-row">
+                <label for="initialPaidAmount">Quanto a pessoa já pagou agora? (R$)</label>
+                <input
+                  type="number"
+                  id="initialPaidAmount"
+                  step="0.50"
+                  min="0"
+                  placeholder="0,00"
+                  class="input-field partial-input"
+                />
+              </div>
+              <div class="partial-remaining-preview" id="initialRemainingPreview">
+                Fica devendo: <strong>R$ 0,00</strong>
+              </div>
+            </div>
           </div>
 
           <button type="submit" id="btnSubmitSale" class="btn-primary btn-submit">
@@ -280,12 +293,12 @@
         <div class="filter-bar">
           <div class="search-box">
             <span class="search-icon">🔍</span>
-            <input type="search" id="searchHistoryInput" placeholder="Buscar por nome, sabor ou data..." class="input-field search-input" />
+            <input type="search" id="searchHistoryInput" placeholder="Buscar por nome, produto, sabor ou data..." class="input-field search-input" />
           </div>
           <div class="segmented-control" id="historyFilterGroup">
             <button type="button" class="seg-btn active" data-filter="TODOS">Todos</button>
-            <button type="button" class="seg-btn" data-filter="PENDENTE">Pendentes</button>
-            <button type="button" class="seg-btn" data-filter="PAGO">Pagos</button>
+            <button type="button" class="seg-btn" data-filter="PENDENTE">Devendo</button>
+            <button type="button" class="seg-btn" data-filter="PAGO">Quitados</button>
           </div>
         </div>
 
@@ -304,7 +317,64 @@
     </main>
   </div>
 
-  <!-- MODAL: CONFIGURAÇÕES (PREÇOS + SENHA + PLANILHA GOOGLE) -->
+  <!-- MODAL: ABATER VALOR / PAGAMENTO PARCIAL -->
+  <div id="partialPaymentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="partialModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="partialModalTitle">💵 Receber Valor / Abater Dívida</h3>
+        <button type="button" id="btnClosePartialModal" class="close-btn" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="partial-modal-summary">
+          <span class="partial-person-label" id="partialModalPersonName">Cliente</span>
+          <div class="partial-debt-row">
+            <span>Dívida atual que falta pagar:</span>
+            <strong id="partialModalCurrentDebt">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <form id="partialPaymentForm">
+          <div class="form-group">
+            <label for="partialPaymentInput">Quanto essa pessoa está pagando agora? (R$)</label>
+            <input
+              type="number"
+              id="partialPaymentInput"
+              step="0.50"
+              min="0.01"
+              placeholder="Ex: 10.00"
+              required
+              class="input-field input-lg"
+            />
+            <div class="quick-amount-chips" id="quickPartialAmounts">
+              <button type="button" class="chip" data-add="5">+ R$ 5</button>
+              <button type="button" class="chip" data-add="10">+ R$ 10</button>
+              <button type="button" class="chip" data-add="20">+ R$ 20</button>
+              <button type="button" class="chip" data-half="true">Metade</button>
+              <button type="button" class="chip" data-full="true">Valor Total</button>
+            </div>
+          </div>
+
+          <div class="partial-result-card" id="partialModalResultCard">
+            <div class="partial-result-row">
+              <span>Valor abatido agora:</span>
+              <strong class="text-paid" id="partialModalPayingNow">R$ 0,00</strong>
+            </div>
+            <div class="partial-result-row">
+              <span>Saldo que ainda ficará devendo:</span>
+              <strong class="text-pending" id="partialModalNewBalance">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary full-width">
+            ✅ Confirmar Recebimento
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIGURAÇÕES (PREÇOS PADRÃO + SENHA + PLANILHA GOOGLE) -->
   <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -313,21 +383,16 @@
       </div>
 
       <div class="modal-body">
-        <!-- Seção 1: Preços dos Chocolates -->
+        <!-- Seção 1: Preços Base dos Produtos -->
         <div class="settings-block">
-          <h4>🍫 Preço Atual dos Produtos</h4>
-          <p class="settings-help">Se o preço mudar, altere aqui e as próximas vendas já calculam o valor novo automaticamente.</p>
-          <div class="price-inputs-row">
-            <div class="form-group">
-              <label for="settingPriceTrufa">Trufa (R$)</label>
-              <input type="number" id="settingPriceTrufa" step="0.50" min="0" class="input-field" value="5.00" />
-            </div>
-            <div class="form-group">
-              <label for="settingPriceCone">Cone (R$)</label>
-              <input type="number" id="settingPriceCone" step="0.50" min="0" class="input-field" value="8.00" />
-            </div>
+          <h4>🏷️ Preços Padrão dos Produtos</h4>
+          <p class="settings-help">
+            Defina o valor normal de cada produto. (Na hora da venda você também pode alterar o valor unitário caso faça alguma promoção!)
+          </p>
+          <div class="price-inputs-grid" id="settingsPricesContainer">
+            <!-- Renderizado via JS para todos os produtos do catálogo -->
           </div>
-          <button type="button" id="btnSavePrices" class="btn-secondary full-width">Salvar Preços</button>
+          <button type="button" id="btnSavePrices" class="btn-secondary full-width">Salvar Preços Padrão</button>
         </div>
 
         <hr class="divider" />
@@ -362,7 +427,7 @@
             <span id="modalConnBadge" class="conn-badge">Modo Local</span>
           </div>
           <p class="settings-help">
-            Sua planilha já está conectada e sincroniza automaticamente cada nova venda ou baixa.
+            Sua planilha já está conectada e sincroniza automaticamente cada nova venda, promoção ou abatimento parcial.
           </p>
 
           <div class="form-group">
@@ -377,10 +442,9 @@
 
           <div class="settings-btn-row">
             <button type="button" id="btnSaveWebhook" class="btn-primary">Salvar e Sincronizar Agora</button>
-            <button type="button" id="btnShowTutorial" class="btn-outline">Ver código do Apps Script</button>
+            <button type="button" id="btnShowTutorial" class="btn-outline">Ver código atualizado do Apps Script</button>
           </div>
 
-          <!-- Passo a passo embutido -->
           <div id="tutorialAccordion" class="tutorial-box hidden">
             <h5>Código da Planilha Google:</h5>
             <button type="button" id="btnCopyAppsScript" class="btn-copy-code">

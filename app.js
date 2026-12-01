@@ -6,6 +6,7 @@ const STORAGE_KEYS = {
   RECORDS: 'choconota_records_v1',
   PRICES: 'choconota_prices_v2',
   WEBHOOK_URL: 'choconota_sheets_url_v1',
+  PIX_KEY: 'choconota_pix_key_v1',
   AUTH_HASH: 'choconota_auth_hash_v1',
   AUTH_SESSION: 'choconota_auth_session_v1'
 };
@@ -42,6 +43,7 @@ let state = {
   // Lista de itens do campo aberto ("Vendeu algo diferente?")
   formCustomItems: [],
   webhookUrl: '',
+  pixKey: '',
   isSyncing: false,
   personFilter: 'PENDENTE',
   personSearch: '',
@@ -259,6 +261,11 @@ function loadLocalState() {
     const savedUrl = localStorage.getItem(STORAGE_KEYS.WEBHOOK_URL);
     if (savedUrl && savedUrl.trim()) {
       state.webhookUrl = savedUrl.trim();
+    }
+
+    const savedPix = localStorage.getItem(STORAGE_KEYS.PIX_KEY);
+    if (savedPix) {
+      state.pixKey = savedPix.trim();
     }
   } catch (e) {
     console.error('Erro ao carregar dados locais:', e);
@@ -768,6 +775,14 @@ function bindEvents() {
     renderCatalogGrid();
     recalculateFormTotal();
     showToast('✅ Preços padrão atualizados!');
+  });
+
+  // Salvar Chave Pix opcional
+  document.getElementById('btnSavePix').addEventListener('click', () => {
+    const pix = document.getElementById('settingPixKey').value.trim();
+    state.pixKey = pix;
+    localStorage.setItem(STORAGE_KEYS.PIX_KEY, pix);
+    showToast(pix ? '💸 Chave Pix salva! Ela irá no resumo do WhatsApp.' : 'Chave Pix removida.');
   });
 
   // Alterar Usuário e Senha
@@ -1350,6 +1365,17 @@ function renderPeopleList() {
 
         <div class="person-actions-row">
           ${hasDebt ? `
+            <button type="button" class="btn-whatsapp-share" data-person-key="${escapeHtml(person.key)}">
+              📲 Enviar WhatsApp
+            </button>
+            <button type="button" class="btn-copy-summary" data-person-key="${escapeHtml(person.key)}" title="Copiar texto da cobrança">
+              📋 Copiar
+            </button>
+          ` : ''}
+        </div>
+
+        <div class="person-actions-row">
+          ${hasDebt ? `
             <button type="button" class="btn-partial-pay" data-person-key="${escapeHtml(person.key)}">
               💵 Abater Valor (Pagou Parte)
             </button>
@@ -1398,6 +1424,20 @@ function renderPeopleList() {
       </div>
     `;
   }).join('');
+
+  // Botão Enviar WhatsApp
+  container.querySelectorAll('.btn-whatsapp-share').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sharePersonOnWhatsApp(btn.dataset.personKey);
+    });
+  });
+
+  // Botão Copiar Resumo
+  container.querySelectorAll('.btn-copy-summary').forEach(btn => {
+    btn.addEventListener('click', () => {
+      copyPersonDebtSummary(btn.dataset.personKey);
+    });
+  });
 
   // Botão Abater Valor (Pagamento Parcial da pessoa)
   container.querySelectorAll('.btn-partial-pay').forEach(btn => {
@@ -1852,11 +1892,79 @@ function sha256(ascii) {
 }
 
 // ============================================================================
+// COMPARTILHAMENTO PELO WHATSAPP
+// ============================================================================
+function buildWhatsAppDebtMessage(person) {
+  const pendingItems = person.items
+    .filter(item => getRecordRemaining(item) > 0.005)
+    .slice()
+    .reverse(); // Ordem cronológica (mais antiga primeiro)
+
+  const lines = [
+    `Olá, *${person.name}*! 😊`,
+    `Segue o resumo do que está em aberto:`,
+    ``
+  ];
+
+  pendingItems.forEach(item => {
+    const rem = getRecordRemaining(item);
+    const paid = getRecordPaid(item);
+    const flavorPart = item.flavorNotes ? ` (${item.flavorNotes})` : '';
+    const timePart = item.time ? ` às ${item.time}` : '';
+
+    if (item.status === 'PARCIAL' && paid > 0) {
+      lines.push(
+        `📅 *${item.date}*${timePart} — ${item.productDesc}${flavorPart}: ${formatCurrency(item.totalValue)} _(Já pagou ${formatCurrency(paid)} • Falta *${formatCurrency(rem)}*)_`
+      );
+    } else {
+      lines.push(
+        `📅 *${item.date}*${timePart} — ${item.productDesc}${flavorPart}: *${formatCurrency(rem)}*`
+      );
+    }
+  });
+
+  lines.push(``);
+  lines.push(`💰 *Total a pagar: ${formatCurrency(person.pendingValue)}*`);
+
+  if (state.pixKey) {
+    lines.push(`🔑 *Pix:* ${state.pixKey}`);
+  }
+
+  return lines.join('\n');
+}
+
+function sharePersonOnWhatsApp(personKey) {
+  const map = getGroupedPeopleMap();
+  const person = map[personKey];
+  if (!person || person.pendingValue <= 0.005) return;
+
+  const message = buildWhatsAppDebtMessage(person);
+  const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+  window.open(waUrl, '_blank', 'noopener');
+}
+
+async function copyPersonDebtSummary(personKey) {
+  const map = getGroupedPeopleMap();
+  const person = map[personKey];
+  if (!person || person.pendingValue <= 0.005) return;
+
+  const message = buildWhatsAppDebtMessage(person);
+  try {
+    await navigator.clipboard.writeText(message);
+    showToast(`📋 Resumo de ${person.name} copiado!`);
+  } catch {
+    showToast('⚠️ Não foi possível copiar. Use o botão Enviar WhatsApp.');
+  }
+}
+
+// ============================================================================
 // UTILITÁRIOS E MODAIS
 // ============================================================================
 function openSettingsModal() {
   if (!state.isAuthenticated) return;
   renderSettingsPriceInputs();
+  const pixInput = document.getElementById('settingPixKey');
+  if (pixInput) pixInput.value = state.pixKey || '';
   updateSyncStatusUI();
   document.getElementById('settingsModal').classList.remove('hidden');
 }

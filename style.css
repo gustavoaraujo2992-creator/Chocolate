@@ -1219,6 +1219,35 @@ body {
   cursor: pointer;
 }
 
+.btn-whatsapp-share {
+  flex: 1.4;
+  background: #E7F9EE;
+  color: #0E7A3E;
+  border: 1px solid #9AE6B4;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.btn-copy-summary {
+  background: #FFF;
+  color: var(--choco-primary);
+  border: 1px solid var(--border-color);
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .person-items-list {
   border-top: 1px dashed var(--border-color);
   background: #FCF9F6;

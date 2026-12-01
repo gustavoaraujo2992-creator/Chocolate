@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#3E1F14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>ChocoNota â€” Controle de Vendas & Devedores</title>
+  <title>ChocoNota — Controle de Vendas & Devedores</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,19 +18,19 @@
   <div id="loginScreen" class="login-screen">
     <div class="login-card">
       <div class="login-brand">
-        <div class="login-logo" aria-hidden="true">ðŸ«</div>
+        <div class="login-logo" aria-hidden="true">🍫</div>
         <h1>ChocoNota</h1>
         <p>Controle de Vendas, Lanches &amp; Devedores</p>
       </div>
 
       <form id="loginForm" autocomplete="on">
         <div class="form-group">
-          <label for="loginUsername">UsuÃ¡rio</label>
+          <label for="loginUsername">Usuário</label>
           <input
             type="text"
             id="loginUsername"
             name="username"
-            placeholder="Digite seu usuÃ¡rio"
+            placeholder="Digite seu usuário"
             required
             autocomplete="username"
             class="input-field input-lg"
@@ -50,7 +50,7 @@
               class="input-field input-lg"
             />
             <button type="button" id="btnTogglePass" class="toggle-pass-btn" aria-label="Mostrar ou ocultar senha">
-              ðŸ‘ï¸
+              👁️
             </button>
           </div>
         </div>
@@ -60,22 +60,22 @@
           <span>Manter conectado neste celular</span>
         </label>
 
-        <p id="loginErrorMsg" class="login-error hidden">âŒ UsuÃ¡rio ou senha incorretos.</p>
+        <p id="loginErrorMsg" class="login-error hidden">❌ Usuário ou senha incorretos.</p>
 
         <button type="submit" class="btn-primary btn-login">
-          ðŸ”“ Entrar no Sistema
+          🔓 Entrar no Sistema
         </button>
       </form>
     </div>
   </div>
 
-  <!-- SISTEMA PRINCIPAL (SÃ“ APARECE APÃ“S LOGIN) -->
+  <!-- SISTEMA PRINCIPAL (SÓ APARECE APÓS LOGIN) -->
   <div id="appShell" class="app-shell hidden">
     <!-- Top Header -->
     <header class="app-header">
       <div class="header-top">
         <div class="brand">
-          <div class="brand-icon" aria-hidden="true">ðŸ«</div>
+          <div class="brand-icon" aria-hidden="true">🍫</div>
           <div>
             <h1>ChocoNota</h1>
             <p class="subtitle">Doces, Lanches &amp; Controle de Fiado</p>
@@ -86,16 +86,16 @@
             <span class="sync-dot" id="syncDot"></span>
             <span id="syncText">Planilha</span>
           </button>
-          <button type="button" id="btnOpenSettings" class="icon-btn" aria-label="Configurar PreÃ§os, Senha e Planilha" title="ConfiguraÃ§Ãµes">
-            âš™ï¸
+          <button type="button" id="btnOpenSettings" class="icon-btn" aria-label="Configurar Preços, Senha e Planilha" title="Configurações">
+            ⚙️
           </button>
           <button type="button" id="btnLogout" class="icon-btn" aria-label="Bloquear e Sair" title="Bloquear / Sair">
-            ðŸ”’
+            🔒
           </button>
         </div>
       </div>
 
-      <!-- Resumo RÃ¡pido no Topo -->
+      <!-- Resumo Rápido no Topo -->
       <div class="summary-cards">
         <div class="summary-card pending-card">
           <span class="summary-label">Falta Receber</span>
@@ -103,38 +103,38 @@
           <span class="summary-sub" id="totalPendingCount">0 pessoas devendo</span>
         </div>
         <div class="summary-card paid-card">
-          <span class="summary-label">JÃ¡ Recebido</span>
+          <span class="summary-label">Já Recebido</span>
           <strong class="summary-value" id="totalPaidValue">R$ 0,00</strong>
           <span class="summary-sub" id="totalItemsSold">0 itens vendidos</span>
         </div>
       </div>
     </header>
 
-    <!-- NavegaÃ§Ã£o Principal (Abas Mobile) -->
+    <!-- Navegação Principal (Abas Mobile) -->
     <nav class="tab-bar" role="tablist">
       <button type="button" class="tab-btn active" data-tab="tab-novo" role="tab" aria-selected="true">
-        <span class="tab-icon">âž•</span>
+        <span class="tab-icon">➕</span>
         <span>Anotar</span>
       </button>
       <button type="button" class="tab-btn" data-tab="tab-pessoas" role="tab" aria-selected="false">
-        <span class="tab-icon">ðŸ‘¥</span>
+        <span class="tab-icon">👥</span>
         <span>Devedores</span>
         <span class="tab-badge" id="badgePessoas">0</span>
       </button>
       <button type="button" class="tab-btn" data-tab="tab-historico" role="tab" aria-selected="false">
-        <span class="tab-icon">ðŸ“‹</span>
-        <span>HistÃ³rico</span>
+        <span class="tab-icon">📋</span>
+        <span>Histórico</span>
       </button>
     </nav>
 
-    <!-- ConteÃºdo Principal -->
+    <!-- Conteúdo Principal -->
     <main class="app-main">
       <!-- ABA 1: ANOTAR NOVA VENDA -->
       <section id="tab-novo" class="tab-panel active">
         <form id="saleForm" class="card form-card" autocomplete="off">
           <div class="card-header-row">
             <h2>Nova Venda</h2>
-            <span class="live-clock" id="liveClock">--/--/---- â€¢ --:--</span>
+            <span class="live-clock" id="liveClock">--/--/---- • --:--</span>
           </div>
 
           <!-- Nome da Pessoa com Autocomplete de Clientes -->
@@ -154,62 +154,62 @@
             <div id="QuickCustomersBar" class="quick-chips"></div>
           </div>
 
-          <!-- SeleÃ§Ã£o de Produtos com PreÃ§o FlexÃ­vel / PromoÃ§Ã£o -->
+          <!-- Seleção de Produtos com Preço Flexível / Promoção -->
           <div class="form-group">
             <div class="label-row">
               <label>Produtos &amp; Quantidades *</label>
               <button type="button" id="btnEditPricesInline" class="link-btn">
-                âš™ï¸ PreÃ§os padrÃ£o
+                ⚙️ Preços padrão
               </button>
             </div>
-            <p class="field-hint">Toque em <strong>+</strong> para adicionar. Se estiver em promoÃ§Ã£o, vocÃª pode mudar o preÃ§o unitÃ¡rio direto no item selecionado!</p>
+            <p class="field-hint">Toque em <strong>+</strong> para adicionar. Se estiver em promoção, você pode mudar o preço unitário direto no item selecionado!</p>
 
             <div class="product-Grid" id="catalogGrid">
-              <!-- Renderizado dinamicamente via JS (Trufa, Cone, Salada de Fruta, SanduÃ­che Natural, Suco) -->
+              <!-- Renderizado dinamicamente via JS (Trufa, Cone, Salada de Fruta, Sanduíche Natural, Suco) -->
             </div>
 
             <!-- Campo Aberto para Outro Produto Diferente -->
             <div class="custom-product-box" id="customProductBox">
               <div class="custom-product-header">
-                <span>âœ¨ <strong>Vendeu algo diferente?</strong> (Campo aberto)</span>
+                <span>✨ <strong>Vendeu algo diferente?</strong> (Campo aberto)</span>
                 <button type="button" id="btnAddCustomRow" class="btn-add-custom">
                   + Adicionar outro item
                 </button>
               </div>
               <div id="customItemsContainer" class="custom-items-list">
-                <!-- Linhas de itens livres adicionadas pelo usuÃ¡rio -->
+                <!-- Linhas de itens livres adicionadas pelo usuário -->
               </div>
             </div>
           </div>
 
-          <!-- Sabor ou ObservaÃ§Ã£o Opcional -->
+          <!-- Sabor ou Observação Opcional -->
           <div class="form-group">
-            <label for="flavorNotes">Sabor, Detalhe ou ObservaÃ§Ã£o <span class="optional-tag">(opcional)</span></label>
+            <label for="flavorNotes">Sabor, Detalhe ou Observação <span class="optional-tag">(opcional)</span></label>
             <input
               type="text"
               id="flavorNotes"
               name="flavorNotes"
-              placeholder="Ex: Ninho c/ Nutella, Frango, Suco de Laranja, PromoÃ§Ã£o..."
+              placeholder="Ex: Ninho c/ Nutella, Frango, Suco de Laranja, Promoção..."
               class="input-field"
             />
             <div class="flavor-chips" id="flavorChips">
               <button type="button" class="chip" data-flavor="Ninho c/ Nutella">Ninho c/ Nutella</button>
               <button type="button" class="chip" data-flavor="Brigadeiro">Brigadeiro</button>
-              <button type="button" class="chip" data-flavor="MaracujÃ¡">MaracujÃ¡</button>
+              <button type="button" class="chip" data-flavor="Maracujá">Maracujá</button>
               <button type="button" class="chip" data-flavor="Frango">Frango</button>
               <button type="button" class="chip" data-flavor="Atum">Atum</button>
               <button type="button" class="chip" data-flavor="Laranja">Laranja</button>
-              <button type="button" class="chip" data-flavor="PromoÃ§Ã£o">ðŸ·ï¸ PromoÃ§Ã£o</button>
+              <button type="button" class="chip" data-flavor="Promoção">🏷️ Promoção</button>
             </div>
           </div>
 
-          <!-- Valor Total (Calculado automaticamente mas editÃ¡vel para promoÃ§Ãµes/descontos) -->
+          <!-- Valor Total (Calculado automaticamente mas editável para promoções/descontos) -->
           <div class="total-bar">
             <div class="total-bar-left">
               <span class="total-label">Valor Total da Venda</span>
               <span class="total-items-hint" id="totalItemsHint">Selecione os itens acima</span>
               <button type="button" id="btnResetCalculatedTotal" class="reset-total-btn hidden">
-                â†º Voltar ao valor calculado
+                ↺ Voltar ao valor calculado
               </button>
             </div>
             <div class="total-input-wrap">
@@ -232,22 +232,22 @@
             <div class="status-selector status-selector-3">
               <label class="status-option pending-opt">
                 <input type="radio" name="saleStatus" value="PENDENTE" checked />
-                <span>â³ Vai pagar depois</span>
+                <span>⏳ Vai pagar depois</span>
               </label>
               <label class="status-option partial-opt">
                 <input type="radio" name="saleStatus" value="PARCIAL" />
-                <span>ðŸ’µ Pagou uma parte</span>
+                <span>💵 Pagou uma parte</span>
               </label>
               <label class="status-option paid-opt">
                 <input type="radio" name="saleStatus" value="PAGO" />
-                <span>âœ… JÃ¡ pagou tudo</span>
+                <span>✅ Já pagou tudo</span>
               </label>
             </div>
 
             <!-- Caixa de Entrada Parcial na Hora da Venda -->
             <div id="initialPartialBox" class="partial-entry-box hidden">
               <div class="partial-entry-row">
-                <label for="initialPaidAmount">Quanto a pessoa jÃ¡ pagou agora? (R$)</label>
+                <label for="initialPaidAmount">Quanto a pessoa já pagou agora? (R$)</label>
                 <input
                   type="number"
                   id="initialPaidAmount"
@@ -264,7 +264,7 @@
           </div>
 
           <button type="submit" id="btnSubmitSale" class="btn-primary btn-submit">
-            <span>Salvar AnotaÃ§Ã£o</span>
+            <span>Salvar Anotação</span>
           </button>
         </form>
       </section>
@@ -273,7 +273,7 @@
       <section id="tab-pessoas" class="tab-panel">
         <div class="filter-bar">
           <div class="search-box">
-            <span class="search-icon">ðŸ”</span>
+            <span class="search-icon">🔍</span>
             <input type="search" id="searchPersonInput" placeholder="Buscar pessoa..." class="input-field search-input" />
           </div>
           <div class="segmented-control" id="personFilterGroup">
@@ -288,11 +288,11 @@
         </div>
       </section>
 
-      <!-- ABA 3: HISTÃ“RICO GERAL DE LANÃ‡AMENTOS -->
+      <!-- ABA 3: HISTÓRICO GERAL DE LANÇAMENTOS -->
       <section id="tab-historico" class="tab-panel">
         <div class="filter-bar">
           <div class="search-box">
-            <span class="search-icon">ðŸ”</span>
+            <span class="search-icon">🔍</span>
             <input type="search" id="searchHistoryInput" placeholder="Buscar por nome, produto, sabor ou data..." class="input-field search-input" />
           </div>
           <div class="segmented-control" id="historyFilterGroup">
@@ -305,8 +305,8 @@
         <div class="export-actions-bar">
           <span id="historyCountLabel" class="muted-text">0 registros</span>
           <div class="export-btns">
-            <button type="button" id="btnSyncNow" class="btn-outline-sm">ðŸ”„ Sincronizar Planilha</button>
-            <button type="button" id="btnExportCSV" class="btn-outline-sm">ðŸ“¥ Baixar Planilha (CSV)</button>
+            <button type="button" id="btnSyncNow" class="btn-outline-sm">🔄 Sincronizar Planilha</button>
+            <button type="button" id="btnExportCSV" class="btn-outline-sm">📥 Baixar Planilha (CSV)</button>
           </div>
         </div>
 
@@ -321,22 +321,22 @@
   <div id="partialPaymentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="partialModalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 id="partialModalTitle">ðŸ’µ Receber Valor / Abater DÃ­vida</h3>
-        <button type="button" id="btnClosePartialModal" class="close-btn" aria-label="Fechar">âœ•</button>
+        <h3 id="partialModalTitle">💵 Receber Valor / Abater Dívida</h3>
+        <button type="button" id="btnClosePartialModal" class="close-btn" aria-label="Fechar">✕</button>
       </div>
 
       <div class="modal-body">
         <div class="partial-modal-summary">
           <span class="partial-person-label" id="partialModalPersonName">Cliente</span>
           <div class="partial-debt-row">
-            <span>DÃ­vida atual que falta pagar:</span>
+            <span>Dívida atual que falta pagar:</span>
             <strong id="partialModalCurrentDebt">R$ 0,00</strong>
           </div>
         </div>
 
         <form id="partialPaymentForm">
           <div class="form-group">
-            <label for="partialPaymentInput">Quanto essa pessoa estÃ¡ pagando agora? (R$)</label>
+            <label for="partialPaymentInput">Quanto essa pessoa está pagando agora? (R$)</label>
             <input
               type="number"
               id="partialPaymentInput"
@@ -361,66 +361,66 @@
               <strong class="text-paid" id="partialModalPayingNow">R$ 0,00</strong>
             </div>
             <div class="partial-result-row">
-              <span>Saldo que ainda ficarÃ¡ devendo:</span>
+              <span>Saldo que ainda ficará devendo:</span>
               <strong class="text-pending" id="partialModalNewBalance">R$ 0,00</strong>
             </div>
           </div>
 
           <button type="submit" class="btn-primary full-width">
-            âœ… Confirmar Recebimento
+            ✅ Confirmar Recebimento
           </button>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: CONFIGURAÃ‡Ã•ES (PREÃ‡OS PADRÃƒO + SENHA + PLANILHA GOOGLE) -->
+  <!-- MODAL: CONFIGURAÇÕES (PREÇOS PADRÃO + SENHA + PLANILHA GOOGLE) -->
   <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 id="modalTitle">âš™ï¸ ConfiguraÃ§Ãµes do Sistema</h3>
-        <button type="button" id="btnCloseSettings" class="close-btn" aria-label="Fechar">âœ•</button>
+        <h3 id="modalTitle">⚙️ Configurações do Sistema</h3>
+        <button type="button" id="btnCloseSettings" class="close-btn" aria-label="Fechar">✕</button>
       </div>
 
       <div class="modal-body">
-        <!-- SeÃ§Ã£o 1: PreÃ§os Base dos Produtos -->
+        <!-- Seção 1: Preços Base dos Produtos -->
         <div class="settings-block">
-          <h4>ðŸ·ï¸ PreÃ§os PadrÃ£o dos Produtos</h4>
+          <h4>🏷️ Preços Padrão dos Produtos</h4>
           <p class="settings-help">
-            Defina o valor normal de cada produto. (Na hora da venda vocÃª tambÃ©m pode alterar o valor unitÃ¡rio caso faÃ§a alguma promoÃ§Ã£o!)
+            Defina o valor normal de cada produto. (Na hora da venda você também pode alterar o valor unitário caso faça alguma promoção!)
           </p>
           <div class="price-inputs-grid" id="settingsPricesContainer">
-            <!-- Renderizado via JS para todos os produtos do catÃ¡logo -->
+            <!-- Renderizado via JS para todos os produtos do catálogo -->
           </div>
-          <button type="button" id="btnSavePrices" class="btn-secondary full-width">Salvar PreÃ§os PadrÃ£o</button>
+          <button type="button" id="btnSavePrices" class="btn-secondary full-width">Salvar Preços Padrão</button>
         </div>
 
         <hr class="divider" />
 
-        <!-- SeÃ§Ã£o 1.5: Chave Pix para CobranÃ§a no WhatsApp -->
+        <!-- Seção 1.5: Chave Pix para Cobrança no WhatsApp -->
         <div class="settings-block">
-          <h4>ðŸ’¸ Chave Pix (Opcional)</h4>
+          <h4>💸 Chave Pix (Opcional)</h4>
           <p class="settings-help">
-            Se preencher sua chave Pix aqui, ela serÃ¡ incluÃ­da automaticamente quando vocÃª enviar o resumo pelo WhatsApp.
+            Se preencher sua chave Pix aqui, ela será incluída automaticamente quando você enviar o resumo pelo WhatsApp.
           </p>
           <div class="form-group">
             <label for="settingPixKey">Sua Chave Pix</label>
-            <input type="text" id="settingPixKey" placeholder="Ex: CPF, Celular, E-mail ou Chave AleatÃ³ria" class="input-field" />
+            <input type="text" id="settingPixKey" placeholder="Ex: CPF, Celular, E-mail ou Chave Aleatória" class="input-field" />
           </div>
           <button type="button" id="btnSavePix" class="btn-outline full-width">Salvar Chave Pix</button>
         </div>
 
         <hr class="divider" />
 
-        <!-- SeÃ§Ã£o 2: SeguranÃ§a (Alterar UsuÃ¡rio e Senha) -->
+        <!-- Seção 2: Segurança (Alterar Usuário e Senha) -->
         <div class="settings-block">
-          <h4>ðŸ” Alterar Login e Senha</h4>
+          <h4>🔐 Alterar Login e Senha</h4>
           <p class="settings-help">
-            Defina seu usuÃ¡rio e senha personalizados. A senha Ã© protegida com criptografia SHA-256.
+            Defina seu usuário e senha personalizados. A senha é protegida com criptografia SHA-256.
           </p>
           <div class="price-inputs-row">
             <div class="form-group">
-              <label for="settingNewUser">Novo UsuÃ¡rio</label>
+              <label for="settingNewUser">Novo Usuário</label>
               <input type="text" id="settingNewUser" placeholder="Ex: leonardo" class="input-field" />
             </div>
             <div class="form-group">
@@ -435,14 +435,14 @@
 
         <hr class="divider" />
 
-        <!-- SeÃ§Ã£o 3: IntegraÃ§Ã£o com Google Sheets -->
+        <!-- Seção 3: Integração com Google Sheets -->
         <div class="settings-block">
           <div class="block-title-row">
-            <h4>ðŸ“Š ConexÃ£o com Google Planilhas</h4>
+            <h4>📊 Conexão com Google Planilhas</h4>
             <span id="modalConnBadge" class="conn-badge">Modo Local</span>
           </div>
           <p class="settings-help">
-            Sua planilha jÃ¡ estÃ¡ conectada e sincroniza automaticamente cada nova venda, promoÃ§Ã£o ou abatimento parcial.
+            Sua planilha já está conectada e sincroniza automaticamente cada nova venda, promoção ou abatimento parcial.
           </p>
 
           <div class="form-group">
@@ -457,13 +457,13 @@
 
           <div class="settings-btn-row">
             <button type="button" id="btnSaveWebhook" class="btn-primary">Salvar e Sincronizar Agora</button>
-            <button type="button" id="btnShowTutorial" class="btn-outline">Ver cÃ³digo atualizado do Apps Script</button>
+            <button type="button" id="btnShowTutorial" class="btn-outline">Ver código atualizado do Apps Script</button>
           </div>
 
           <div id="tutorialAccordion" class="tutorial-box hidden">
-            <h5>CÃ³digo da Planilha Google:</h5>
+            <h5>Código da Planilha Google:</h5>
             <button type="button" id="btnCopyAppsScript" class="btn-copy-code">
-              ðŸ“‹ Copiar CÃ³digo da Planilha Google
+              📋 Copiar Código da Planilha Google
             </button>
           </div>
         </div>
@@ -471,7 +471,7 @@
     </div>
   </div>
 
-  <!-- Toast de Feedback RÃ¡pido -->
+  <!-- Toast de Feedback Rápido -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="app.js?v=3"></script>
